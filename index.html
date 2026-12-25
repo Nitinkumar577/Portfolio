@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nitin Kumar - Developer Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #010120;
+        --nav: #11103c;
+        --foot: #0b0b1f;
+        --purple: #a574de;
+        --btn: #1f1d5a;
+        --line: #a9a4e8;
+        --grey: #9a9aac;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        background: var(--bg);
+        color: #fff;
+        font-family: Poppins, sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: 77%;
+        margin: auto;
+      }
+
+      /* Navbar */
+      header {
+        background: var(--nav);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      nav {
+        width: 68%;
+        margin: auto;
+        height: 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      .menu {
+        display: flex;
+        list-style: none;
+        gap: 46px;
+        font-size: 1.05rem;
+      }
+      .menu a {
+        transition: color 0.3s;
+      }
+      .menu a:hover {
+        color: var(--purple);
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      /* Hero */
+      .hero {
+        width: 80%;
+        margin: auto;
+        min-height: 698px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+      }
+      h1 {
+        font-size: 3rem;
+        font-weight: 500;
+        line-height: 1.5;
+        animation: rise 0.8s both;
+      }
+      .purple {
+        color: var(--purple);
+      }
+      .cursor {
+        color: #fff;
+        animation: blink 0.8s step-end infinite;
+      }
+      .buttons {
+        display: flex;
+        gap: 13px;
+        margin-top: 75px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font:
+          1.25rem Arial,
+          sans-serif;
+        color: #fff;
+        background: var(--btn);
+        border: 2px solid #fff;
+        border-radius: 6px;
+        padding: 12px;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .btn:hover {
+        background: var(--purple);
+        transform: translateY(-3px);
+      }
+      .art {
+        width: min(480px, 45%);
+        animation: rise 0.8s 0.2s both;
+      }
+      hr {
+        width: 91%;
+        margin: auto;
+        border: 0;
+        height: 2px;
+        background: var(--line);
+      }
+
+      /* Sections */
+      section {
+        padding-top: 70px;
+        padding-bottom: 40px;
+      }
+      .sub {
+        color: var(--grey);
+        margin-bottom: 6px;
+      }
+      h2 {
+        font-size: 1.9rem;
+        margin-bottom: 45px;
+      }
+
+      /* Experience timeline */
+      .timeline {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .timeline li {
+        padding-left: 48%;
+      }
+      .timeline li:hover .icon {
+        transform: translateY(-6px);
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        margin-left: -10px;
+        border-radius: 5px;
+        background: var(--purple);
+        font-size: 0.75rem;
+        font-weight: 700;
+        transition: transform 0.3s;
+      }
+      .stem {
+        border-top: 2px solid #fff;
+        margin: 10px 0 14px -93%;
+        width: 193%;
+        height: 0;
+      }
+      .stem + div {
+        border-left: 1px solid #fff;
+        height: 90px;
+        margin-bottom: 14px;
+      }
+      .timeline h3 {
+        font-size: 1rem;
+        font-weight: 500;
+        margin-right: 10px;
+      }
+      .timeline p {
+        font-size: 0.7rem;
+        color: var(--grey);
+        margin: 14px 12px 0 0;
+      }
+
+      /* Extra sections */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .card {
+        background: var(--nav);
+        border: 1px solid #2b2968;
+        border-radius: 8px;
+        padding: 28px;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--purple);
+      }
+      .card p {
+        color: var(--grey);
+        margin-top: 10px;
+      }
+      form {
+        display: grid;
+        gap: 14px;
+        max-width: 560px;
+      }
+      input,
+      textarea {
+        font: inherit;
+        color: #fff;
+        background: var(--nav);
+        border: 1px solid #3a3880;
+        border-radius: 6px;
+        padding: 12px;
+      }
+      form .btn {
+        justify-self: start;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--foot);
+        margin-top: 80px;
+        padding: 26px 0 20px;
+      }
+      .cols {
+        width: 72%;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .cols strong {
+        font-size: 1.2rem;
+        max-width: 200px;
+      }
+      .cols ul {
+        list-style: none;
+        line-height: 25px;
+      }
+      .cols a:hover {
+        color: var(--purple);
+      }
+      .copy {
+        text-align: center;
+        color: var(--grey);
+        margin-top: 40px;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        .wrap,
+        nav,
+        .hero,
+        .cols {
+          width: 90%;
+        }
+        .timeline {
+          grid-template-columns: repeat(3, 1fr);
+          row-gap: 40px;
+        }
+      }
+      @media (max-width: 800px) {
+        .burger {
+          display: block;
+        }
+        .menu {
+          display: none;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          background: var(--nav);
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+          padding: 20px;
+        }
+        .menu.open {
+          display: flex;
+        }
+        .hero {
+          flex-direction: column;
+          justify-content: center;
+          padding: 50px 0;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        .buttons {
+          margin-top: 35px;
+        }
+        .art {
+          width: 100%;
+          max-width: 400px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .cols {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 550px) {
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+        .timeline li {
+          padding-left: 20px;
+        }
+        .stem {
+          margin-left: -20px;
+          width: calc(100% + 20px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#home" class="logo">Nitin Kumar Portfolio</a>
+        <button class="burger" aria-label="Menu">☰</button>
+        <ul class="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact Me</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero" id="home">
+        <div>
+          <h1>
+            Hi, My name is <span class="purple">Nitin Kumar</span><br />
+            and I am a passionate<br />
+            <span class="purple" id="typed">Web Developer</span
+            ><span class="cursor">|</span>
+          </h1>
+          <div class="buttons">
+            <a class="btn" href="resume.pdf" download>Download Resume</a>
+            <a
+              class="btn"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener"
+              >Visit Github</a
+            >
+          </div>
+        </div>
+
+        <!-- To use your own picture: replace this whole <svg> with <img class="art" src="illustration.png" alt=""> -->
+        <svg
+          class="art"
+          viewBox="0 0 460 430"
+          aria-label="Developer working at a desk"
+        >
+          <path
+            d="M255 20l-40 35 40 35M330 25l40 35-40 35M305 10l-25 100"
+            fill="none"
+            stroke="#cdd0f5"
+            stroke-width="14"
+          />
+          <path d="M150 230l160-70 100 55-160 80z" fill="#cdd0f5" />
+          <path
+            d="M250 295v110M400 222l-25 150"
+            stroke="#4a4a68"
+            stroke-width="7"
+          />
+          <path
+            d="M255 125l90 40v75l-90-40z"
+            fill="#fff"
+            stroke="#6d6fb5"
+            stroke-width="6"
+          />
+          <path
+            d="M268 150l55 24M268 165l40 18M268 180l60 27"
+            stroke="#5a5ad0"
+            stroke-width="4"
+          />
+          <circle cx="140" cy="140" r="32" fill="#f2b8a8" />
+          <path d="M108 140c0-50 75-50 65-5z" fill="#2b2b35" />
+          <path
+            d="M95 180q45-30 80 10l60 35-12 20-55-22v72H95z"
+            fill="#4b47c4"
+          />
+          <path d="M110 275h100l20 100h-28l-22-72h-70z" fill="#e9e9fb" />
+          <rect x="60" y="185" width="65" height="125" rx="28" fill="#3b3b46" />
+          <path
+            d="M75 310h110M125 310v80M90 400h70"
+            stroke="#8f92d8"
+            stroke-width="12"
+            stroke-linecap="round"
+          />
+          <path
+            d="M395 220v-110M395 180l-22-20v-25M395 165l22-18v-25"
+            fill="none"
+            stroke="#58b947"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <path d="M372 215h46l-8 48h-30z" fill="#6f73d6" />
+          <path d="M320 355h60l-8 65h-44z" fill="#9da1ee" />
+        </svg>
+      </div>
+      <hr />
+
+      <section class="wrap" id="about">
+        <p class="sub">What I have done so far</p>
+        <h2>Work Experience</h2>
+        <ul class="timeline" id="timeline"></ul>
+      </section>
+
+      <section class="wrap" id="services">
+        <h2>Services</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Web Design</h3>
+            <p>Clean, modern layouts for any screen.</p>
+          </div>
+          <div class="card">
+            <h3>Web Development</h3>
+            <p>Fast websites with HTML, CSS and JavaScript.</p>
+          </div>
+          <div class="card">
+            <h3>Maintenance</h3>
+            <p>Fixes, updates and performance tuning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="projects">
+        <h2>Projects</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Project One</h3>
+            <p>Describe what you built and the tools used.</p>
+          </div>
+          <div class="card">
+            <h3>Project Two</h3>
+            <p>Describe what you built and the tools used.</p>
+          </div>
+          <div class="card">
+            <h3>Project Three</h3>
+            <p>Describe what you built and the tools used.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="contact">
+        <h2>Contact Me</h2>
+        <form id="form">
+          <input
+            name="name"
+            placeholder="Your name"
+            aria-label="Your name"
+            required
+          />
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Your message"
+            aria-label="Your message"
+            required
+          ></textarea>
+          <button class="btn">Send Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="cols">
+        <strong>Nitin Kumar Developer Portfolio</strong>
+        <ul class="flinks"></ul>
+        <ul class="flinks"></ul>
+        <ul class="flinks"></ul>
+      </div>
+      <p class="copy">www.yourportfolio.com | All rights reserved</p>
+    </footer>
+
+    <script>
+      const EMAIL = "nitinkumar@example.com";
+      const jobs = [
+        ["HTML Developer", "Company One (2010-2012)"],
+        ["Node.js Developer", "Company Two (2012-2014)"],
+        ["HTML Developer", "Company Three (2014-2015)"],
+        ["HTML Developer", "Company Four (2015-2016)"],
+        ["HTML Developer", "Company Five (2016-2017)"],
+        ["Software Developer", "Company Six (2017-2023)"],
+      ];
+
+      document.getElementById("timeline").innerHTML = jobs
+        .map(
+          ([role, place], i) => `
+  <li>
+    <span class="icon">${i + 1}</span>
+    <div class="stem"></div><div></div>
+    <h3>${role} - ${place}</h3>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero unde omnis ullam, enim facilis possimus accusamus.</p>
+  </li>`,
+        )
+        .join("");
+
+      document.querySelectorAll(".flinks").forEach((ul) => {
+        ul.innerHTML = ["home", "about", "services", "contact"]
+          .map(
+            (id) =>
+              `<li><a href="#${id}">${id[0].toUpperCase() + id.slice(1)}</a></li>`,
+          )
+          .join("");
+      });
+
+      // Typing effect
+      const words = ["Web Developer", "Web Designer", "Programmer"];
+      const typed = document.getElementById("typed");
+      let word = 0,
+        length = 0,
+        deleting = false;
+
+      (function type() {
+        length += deleting ? -1 : 1;
+        typed.textContent = words[word].slice(0, length);
+        let delay = deleting ? 50 : 110;
+        if (!deleting && length === words[word].length) {
+          deleting = true;
+          delay = 1500;
+        } else if (deleting && length === 0) {
+          deleting = false;
+          word = (word + 1) % words.length;
+        }
+        setTimeout(type, delay);
+      })();
+
+      // Mobile menu
+      const menu = document.querySelector(".menu");
+      document
+        .querySelector(".burger")
+        .addEventListener("click", () => menu.classList.toggle("open"));
+      menu.addEventListener("click", () => menu.classList.remove("open"));
+
+      // Contact form opens the visitor's email app
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Message from " + data.get("name"))}&body=${encodeURIComponent(data.get("message"))}`;
+      });
+    </script>
+  </body>
+</html>
